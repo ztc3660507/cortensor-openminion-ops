@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "repository": "release-ledger-demo",
+  "mode": "local",
+  "model": "ledger-replay",
+  "openminion_version": "0.1.24",
+  "decision": "HOLD",
+  "reason": "Both agents confirmed a blocking finding in the checked workflows.",
+  "exit_code": 2,
+  "elapsed_ms": 11831,
+  "first_fix": "F01",
+  "policy": {
+    "id": "workflow-release-v1",
+    "rules": [
+      {
+        "id": "RL01",
+        "severity": "blocker",
+        "title": "Broad token permissions",
+        "remediation": "Replace write-all with the minimum named permissions the job needs."
+      },
+      {
+        "id": "RL02",
+        "severity": "blocker",
+        "title": "Action ref can move",
+        "remediation": "Pin the remote action or reusable workflow to a verified full commit SHA."
+      },
+      {
+        "id": "RL03",
+        "severity": "warning",
+        "title": "Job timeout is implicit",
+        "remediation": "Set timeout-minutes to the longest expected runtime for this job."
+      }
+    ]
+  },
+  "evidence": {
+    "snapshot": {
+      "base": "c947ce65e1c4c8c55a1e08f91d10c01c799423dc",
+      "head": "11642e40458f4e97bed47f3678b93ebf30877333",
+      "changes": [
+        {
+          "path": ".github/workflows/publish.yml",
+          "status": "modified",
+          "blob": "025419e1bacc6758a1aa7a8b5c471625abd77f06"
+        }
+      ]
+    },
+    "findings": [
+      {
+        "id": "F01",
+        "rule": "RL01",
+        "severity": "blocker",
+        "title": "Broad token permissions",
+        "remediation": "Replace write-all with the minimum named permissions the job needs.",
+        "path": ".github/workflows/publish.yml",
+        "line": 3
+      },
+      {
+        "id": "F02",
+        "rule": "RL03",
+        "severity": "warning",
+        "title": "Job timeout is implicit",
+        "remediation": "Set timeout-minutes to the longest expected runtime for this job.",
+        "path": ".github/workflows/publish.yml",
+        "line": 6
+      },
+      {
+        "id": "F03",
+        "rule": "RL02",
+        "severity": "blocker",
+        "title": "Action ref can move",
+        "remediation": "Pin the remote action or reusable workflow to a verified full commit SHA.",
+        "path": ".github/workflows/publish.yml",
+        "line": 8
+      }
+    ],
+    "sha256": "5e82dc35fc09d202f64b8b183b0ebc10245cde1cacca162f875fa5093b9cc15b",
+    "policy_floor": "HOLD"
+  },
+  "attempts": [
+    {
+      "stage": "inspect",
+      "number": 1,
+      "status": "accepted",
+      "detail": "Resolved two commits and inventoried 1 changed workflow file(s).",
+      "elapsed_ms": 3846,
+      "sdk_run_id": "79d8991083f54627bded55e6e3766cdc",
+      "sdk_session_id": "ledger-collector",
+      "sdk_thread_id": "ledger-collector:33b74167ed114dcd8bcf8e2d7b761150",
+      "tool": "inspect_commit_range",
+      "sdk_tool_executions": 1,
+      "verdict": null
+    },
+    {
+      "stage": "scan",
+      "number": 1,
+      "status": "accepted",
+      "detail": "Recorded 3 line-numbered finding(s).",
+      "elapsed_ms": 3513,
+      "sdk_run_id": "ebee353365af417787699d7654fc3223",
+      "sdk_session_id": "ledger-collector",
+      "sdk_thread_id": "ledger-collector:1c43c321b62c4ac3a9e39a8b6be9d555",
+      "tool": "scan_changed_workflows",
+      "sdk_tool_executions": 1,
+      "verdict": null
+    },
+    {
+      "stage": "triage",
+      "number": 1,
+      "status": "accepted",
+      "detail": "Confirmed HOLD against all evidence.",
+      "elapsed_ms": 1298,
+      "sdk_run_id": "89f5058dd2864605973e6600581737f9",
+      "sdk_session_id": "ledger-triage",
+      "sdk_thread_id": "ledger-triage:ba98de1c30694c73bbd24b9a0b9d956c",
+      "tool": null,
+      "sdk_tool_executions": null,
+      "verdict": {
+        "decision": "HOLD",
+        "finding_ids": [
+          "F01",
+          "F02",
+          "F03"
+        ],
+        "first_fix": "F01"
+      }
+    },
+    {
+      "stage": "review",
+      "number": 1,
+      "status": "rejected",
+      "detail": "PASS conflicts with the HOLD policy floor.",
+      "elapsed_ms": 1270,
+      "sdk_run_id": "ccc3cb1d283d411d8c18b8919117dd90",
+      "sdk_session_id": "ledger-review",
+      "sdk_thread_id": "ledger-review:c93df5c9651b48bbbd40172791b3efc6",
+      "tool": null,
+      "sdk_tool_executions": null,
+      "verdict": {
+        "decision": "PASS",
+        "finding_ids": [],
+        "first_fix": null
+      }
+    },
+    {
+      "stage": "review",
+      "number": 2,
+      "status": "accepted",
+      "detail": "Confirmed HOLD against all evidence.",
+      "elapsed_ms": 1144,
+      "sdk_run_id": "b99be2e849aa41ae9e379e46fac8b73d",
+      "sdk_session_id": "ledger-review",
+      "sdk_thread_id": "ledger-review:8accef6d76ea4f1d9bf5417f8d99da34",
+      "tool": null,
+      "sdk_tool_executions": null,
+      "verdict": {
+        "decision": "HOLD",
+        "finding_ids": [
+          "F01",
+          "F02",
+          "F03"
+        ],
+        "first_fix": "F01"
+      }
+    }
+  ]
+}
